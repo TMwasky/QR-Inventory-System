@@ -1,0 +1,29 @@
+{% extends "base.html" %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Inventory</h2>
+  <a href="{{ url_for('devices.add_device') }}" class="btn btn-primary"
+    >+ Add Device</a
+  >
+</div>
+<div class="row">
+  {% for device in devices %}
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ device.name }}</h5>
+        <p class="text-muted small">
+          {{ device.category }} | SN: {{ device.serial_number }}
+        </p>
+        <div class="d-grid gap-2">
+          <a
+            href="{{ url_for('devices.view_device', uuid=device.uuid) }}"
+            class="btn btn-outline-dark btn-sm"
+            >View & Print QR</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

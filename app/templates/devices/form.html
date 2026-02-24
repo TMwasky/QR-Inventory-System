@@ -1,0 +1,54 @@
+{% extends "base.html" %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Register New Asset</h4>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Asset Name</label>
+            <input
+              type="text"
+              name="name"
+              class="form-control"
+              placeholder="e.g. MacBook Pro 16"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-select">
+              <option value="Laptop">Laptop</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Mobile">Mobile Phone</option>
+              <option value="Other">Other Peripheral</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Serial Number / Tag</label>
+            <input
+              type="text"
+              name="serial_number"
+              class="form-control"
+              placeholder="Manufacturer SN"
+              required
+            />
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success btn-lg">
+              Generate Asset & QR
+            </button>
+            <a
+              href="{{ url_for('devices.list_devices') }}"
+              class="btn btn-link text-muted"
+              >Cancel</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

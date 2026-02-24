@@ -1,0 +1,124 @@
+{% extends "base.html" %} {% block content %}
+<h2 class="mb-4">Operational Dashboard</h2>
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card bg-primary text-white shadow-sm">
+      <div class="card-body">
+        <h6>Total Assets</h6>
+        <h2 class="display-6">{{ total }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-success text-white shadow-sm">
+      <div class="card-body">
+        <h6>Available</h6>
+        <h2 class="display-6">{{ available }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-warning text-dark shadow-sm">
+      <div class="card-body">
+        <h6>Available</h6>
+        <h2 class="display-6">{{ maintenance }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-info text-dark shadow-sm">
+      <div class="card-body">
+        <h6>Deployed</h6>
+        <h2 class="display-6">{{ in_use }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <strong>Recent Global Activity</strong>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>User</th>
+              <th>Action</th>
+              <th>Device</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in logs %}
+            <tr>
+              <td>{{ log.user.full_name }}</td>
+              <td>{{ log.action }}</td>
+              <td>{{ log.device_id }}</td>
+              <td class="small">
+                {{ log.timestamp.strftime('%H:%M - %b %d') }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <nav>
+          <ul class="pagination justify-content-center pt-3">
+            <!-- previous -->
+            <li
+              class="page-item {% if not pagination.has_prev %}disabled{% endif %}"
+            >
+              <a
+                class="page-link"
+                href="{{ url_for('admin.dashboard', page=pagination.prev_num) }}"
+                >Previous</a
+              >
+            </li>
+            {% for page_num in pagination.iter_pages() %} {% if page_num %}
+            <li
+              class="page-item {% if page_num == pagination.page %}active{% endif %}"
+            >
+              <a
+                href="{{ url_for('admin.dashboard', page=page_num) }}"
+                class="page-link"
+              >
+                {{ page_num }}
+              </a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+              <span class="page-link">...</span>
+            </li>
+            {% endif %} {% endfor %}
+            <!-- Next -->
+            <li
+              class="page-item {% if not pagination.has_next %}disabled{% endif %}"
+            >
+              <a
+                href="{{ url_for('admin.dashboard', page=pagination.next_num) }}"
+                class="page-link"
+                >Next</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white"><strong>Category mix</strong></div>
+      <div class="card-body">
+        {% for cat, count in categories %}
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ cat }}</span>
+          <span class="badge bg-secondary rounded-pill">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

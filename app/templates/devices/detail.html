@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block content %}
+<div class="text-center">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="{{ url_for('devices.list_devices') }}">Inventory</a>
+      </li>
+      <li class="breadcrumb-item">{{ device.name }}</li>
+    </ol>
+  </nav>
+  <div class="card mx-auto shadow" style="max-width: 400px">
+    <div class="card-body">
+      <h3>{{ device.name }}</h3>
+      <p class="badge bg-info">{{ device.status }}</p>
+      <hr />
+      <img
+        src="data:image/png;base64, {{ qr_img }}"
+        class="img-fluid mb-3"
+        alt="QR Code"
+      />
+    </div>
+  </div>
+</div>
+{% endblock %}
