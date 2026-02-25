@@ -1,12 +1,15 @@
 import os
 from datetime import timedelta
+from dotenv import load_dotenv
 
 basedir = os.path.abspath(os.path.dirname(__file__))  # Gets the 'app' folder path
 rootdir = os.path.dirname(basedir)  # Gets the project root path
 
+load_dotenv()
+
 
 class Config:
-    SECRET_KEY = os.environ.get("SECRET_KEY") or ("dev-key-change-me")
+    SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     # K8s will provide the DATABASE_URL
     SQLALCHEMY_DATABASE_URI = os.environ.get(
