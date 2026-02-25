@@ -67,19 +67,6 @@ def dashboard():
         error_out=False,
     )
 
-    print("\n")
-    print("\n")
-    print(f"{'*' * 10}")
-    print(f"{'*' * 10}")
-    print(pagination)
-    print(pagination.items)
-    print(f"{'*' * 10}")
-    print(f"{'*' * 10}")
-    print("\n")
-    print("\n")
-
-    recent_logs = DeviceLog.query.all()
-
     category_counts = (
         db.session.query(Device.category, func.count(Device.id))
         .group_by(Device.category)

@@ -11,20 +11,6 @@ def load_user(user_id):
     return User.query.get(int(user_id))
 
 
-# @auth_bp.route("/login")
-# def login():
-#     if current_user.is_authenticated:
-#         return redirect(url_for("devices.list_devices"))
-#     return render_template("auth/login.html")
-
-
-# @auth_bp.route("/logout")
-# @login_required
-# def logout():
-#     logout_user()
-#     return redirect(url_for("auth.login"))
-
-
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
