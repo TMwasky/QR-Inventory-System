@@ -1,6 +1,3 @@
-# 1. Tells Flask where the app is
-export FLASK_APP=run.py 
-
 # 2. Initialize the migrations folder
 flask db init
 
