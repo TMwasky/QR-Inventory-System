@@ -7,35 +7,15 @@
 
   <div class="card mb-4">
     <div class="card-body">
-      <form
-        action="{{ url_for('admin.add_user') }}"
-        method="POST"
-        class="row g-3"
-      >
+      <form action="{{ url_for('admin.add_user') }}" method="POST" class="row g-3">
         <div class="col-md-5">
-          <input
-            type="email"
-            name="email"
-            class="form-control"
-            placeholder="Company Email"
-            required
-          />
+          <input type="email" name="email" class="form-control" placeholder="Company Email" required />
         </div>
         <div class="col-md-4">
-          <input
-            type="text"
-            name="full_name"
-            class="form-control"
-            placeholder="Full Name"
-          />
+          <input type="text" name="full_name" class="form-control" placeholder="Full Name" />
         </div>
         <div class="col-md-2 form-check pt-2">
-          <input
-            type="checkbox"
-            name="is_admin"
-            class="form-check-input"
-            id="isAdmin"
-          />
+          <input type="checkbox" name="is_admin" class="form-check-input" id="isAdmin" />
           <label class="form-check-label" for="isAdmin">Is Admin?</label>
         </div>
         <div class="col-md-1">
@@ -62,10 +42,8 @@
         <td>{{ user.full_name }}</td>
         <td>{{ "Admin" if user.is_admin else "Staff" }}</td>
         <td>
-          <span
-            class="badge {{ 'bg-success' if user.is_active else 'bg-danger' }}"
-            >{{ "Active" if user.is_active else "Revoked"}}</span
-          >
+          <span class="badge {{ 'bg-success' if user.is_active else 'bg-danger' }}">{{ "Active" if user.is_active else
+            "Revoked"}}</span>
         </td>
       </tr>
       {% endfor %}
