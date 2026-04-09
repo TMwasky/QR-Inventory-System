@@ -12,6 +12,8 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     # K8s will provide the DATABASE_URL
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
+    print(SQLALCHEMY_DATABASE_URI)
 
     # Session Security
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
