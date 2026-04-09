@@ -1,9 +1,7 @@
 {% extends "base.html" %} {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h2>Inventory</h2>
-  <a href="{{ url_for('devices.add_device') }}" class="btn btn-primary"
-    >+ Add Device</a
-  >
+  <a href="{{ url_for('devices.add_device') }}" class="btn btn-primary">+ Add Device</a>
 </div>
 <div class="row">
   {% for device in devices %}
@@ -15,16 +13,12 @@
           {{ device.category }} | SN: {{ device.serial_number }}
         </p>
         <span
-          class="badge {% if device.status == 'Available' %}bg-success{% else %}bg-secondary{% endif %} mb-2"
-        >
+          class="badge {% if device.status == 'Available' %}bg-success{% elif device.status == 'Deployed' %}bg-primary{% elif device.status == 'Maintenance' %}text-dark bg-warning{% else %}bg-secondary{% endif %} mb-2">
           {{ device.status }}
         </span>
         <div class="d-grid gap-2">
-          <a
-            href="{{ url_for('devices.view_device', uuid=device.uuid) }}"
-            class="btn btn-outline-dark btn-sm"
-            >View & Print QR</a
-          >
+          <a href="{{ url_for('devices.view_device', uuid=device.uuid) }}" class="btn btn-outline-dark btn-sm">View &
+            Print QR</a>
         </div>
       </div>
     </div>
