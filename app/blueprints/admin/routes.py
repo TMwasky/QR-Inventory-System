@@ -90,7 +90,6 @@ def dashboard():
 @admin_required
 def list_users():
     users = User.query.all()
-    print(users)
     return render_template("admin/users.html", users=users)
 
 
