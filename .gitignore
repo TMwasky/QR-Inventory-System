@@ -3,6 +3,9 @@
 venv/
 env/
 
+# K8 folder
+k8s/
+
 # Compiled files
 pycache/
 *.pyc
