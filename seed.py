@@ -1,14 +1,23 @@
 from app import create_app, db
 from app.models.user import User
+import os
+
+password = os.environ.get("ADMIN_PASSWORD", "admin123")
 
 app = create_app()
 
 with app.app_context():
-    # Clearing old records
-    User.query.delete()
-    admin = User(email="test_email@company.com", full_name="Sys Admin", is_admin=True)
-    admin.set_password("admin123")
+    admin = User.query.filter_by(email="test_email@company.com").first()
 
-    db.session.add(admin)
-    db.session.commit()
-    print("Admin user provisioned. With password: admin123")
+    if not admin:
+        admin = User(
+            email="test_email@company.com", full_name="Sys Admin", is_admin=True
+        )
+        admin.set_password(password)
+
+        db.session.add(admin)
+        db.session.commit()
+
+        print("Admin user provisioned.")
+    else:
+        print("Admin user already exists.")
