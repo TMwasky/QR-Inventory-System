@@ -13,6 +13,7 @@ pycache/
 # Environment and Secrets
 .env
 .flaskenv
+create_kubernetes_secrets.sh
 
 # Databases
 instance/
