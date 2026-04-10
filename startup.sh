@@ -34,7 +34,15 @@ END
     sleep 3
   done
 else
-  echo "Test environment - skipping Postgress DB wait"
+  echo "Test environment - skipping Postgress DB wait"]
+  rm -rfv ./app.db
+  rm -rfv ./app/app.db
+  rm -rfv ./instance/app.db
+  rm -rfv ./migrations/*
+  # 1. Initialize the migrations folder
+  flask db init
+  # 2. Create the migration script based on your models
+  flask db migrate -m "create user and device tables"
 fi
 
 # Always run migrations and seed
